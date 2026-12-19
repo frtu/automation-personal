@@ -1,0 +1,33 @@
+[project]
+name = "scheduler"
+version = "0.1.0"
+description = "Local Temporal Schedule REST service, stdlib client SDK, and modular LLM/bash agent workers"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx2>=0.1",
+    "pydantic>=2.14.4",
+    "temporalio>=1.37.0",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+scheduler = "app.__main__:main"
+scheduler-worker = "workers.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app", "scheduler_client", "workers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# uv / virtual environment
+.venv/
+
+# Secrets
+.env
+# ...except the bundled Temporal stack's .env (local dev defaults only: versions, ports, dev DB creds)
+!docker/temporal/.env
+
+# Runtime data
+data/
+# start.sh pid + log
+.run/            
+.envsitter
+
+# macOS
+.DS_Store
