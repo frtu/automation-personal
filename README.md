@@ -1,4 +1,23 @@
-# Scheduler
+# Personal automation
+
+## Overview
+
+Runs your daily routines as scheduled jobs on your own machine: a local Temporal scheduler plus
+workers that execute scripts, and call an LLM only when a task needs reasoning.
+
+- **Standalone** — one repo, any laptop: `./start.sh start` brings up Temporal (Docker) and the
+  API. No cloud account, nothing outside this folder.
+- **Schedule from your agent** — the [scheduler-management skill](skills/scheduler-management/SKILL.md)
+  creates, edits, pauses and runs schedules in calendar terms ("every Mon & Wed 09:30",
+  "2nd Tuesday of the month", interval, cron), ad hoc or recurring.
+- **Observe & troubleshoot** — every run is a Temporal workflow whose inputs, outputs, retries and
+  errors show in the [Temporal UI](http://localhost:8080): a lightweight, Langfuse-style run log.
+- **Token-frugal** — jobs are plain bash/Python scripts (`bash` executor); the LLM executor is
+  reserved for steps that need it.
+- **Extensible** — register extra agent folders in `workers.json`, each with its own skills and
+  task queue; a `router` skill picks the right one.
+
+## Technical description
 
 A standalone, local **Temporal Schedule service** and **modular agent worker runtime**. Everything
 it needs to run locally ships in this repo, including a ready-to-use Temporal server stack
